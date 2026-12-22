@@ -45,11 +45,16 @@ export default function Cart({cartItems, setCartItems}) {
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(cartItems)
         })
-        .then(() => { 
-            setCartItems([]); 
+        .then(async (res) => {
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message);
+            }
+            setCartItems([]);
             setComplete(true);
             toast.success("Order Success!")
         })
+        .catch((error) => toast.error(error.message))
     }
 
 

@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
     name: String,
-    price: String,
+    price: Number,
     description: String,
     ratings: String,
     images : [
@@ -12,7 +12,7 @@ const productSchema = new mongoose.Schema({
     ],
     category: String,
     seller: String,
-    stock: String,
+    stock: Number,
     numOfReviews: String,
     createdAt: Date
 });
